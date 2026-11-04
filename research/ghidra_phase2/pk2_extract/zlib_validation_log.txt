@@ -1,0 +1,8 @@
+=== ZLIB STREAM VALIDATION: E:\clientjoymax\Silkroad\Music.pk2 ===
+
+
+=== SUMMARY ===
+Total zlib signatures found: 3554
+Successful decompressions: 0
+Failed decompressions: 3554
+Validations performed: 0

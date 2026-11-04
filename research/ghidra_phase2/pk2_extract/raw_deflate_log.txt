@@ -1,0 +1,57 @@
+=== RAW DEFLATE VALIDATION: E:\clientjoymax\Silkroad\Music.pk2 ===
+
+VALID raw deflate at 0x2b017:
+  Decompressed size: 1 bytes
+  File type: unknown
+  First 32 bytes: de
+
+VALID raw deflate at 0x50df6:
+  Decompressed size: 2 bytes
+  File type: unknown
+  First 32 bytes: e7 4f
+
+VALID raw deflate at 0xed4a3:
+  Decompressed size: 0 bytes
+  File type: unknown
+  First 32 bytes: 
+
+VALID raw deflate at 0xf01eb:
+  Decompressed size: 0 bytes
+  File type: unknown
+  First 32 bytes: 
+
+VALID raw deflate at 0x124e83:
+  Decompressed size: 0 bytes
+  File type: unknown
+  First 32 bytes: 
+
+VALID raw deflate at 0x3eea23:
+  Decompressed size: 3 bytes
+  File type: unknown
+  First 32 bytes: 4e 4e 58
+
+VALID raw deflate at 0x6f5940:
+  Decompressed size: 1 bytes
+  File type: unknown
+  First 32 bytes: 6c
+
+VALID raw deflate at 0x83def7:
+  Decompressed size: 1 bytes
+  File type: unknown
+  First 32 bytes: 30
+
+VALID raw deflate at 0x85f721:
+  Decompressed size: 0 bytes
+  File type: unknown
+  First 32 bytes: 
+
+VALID raw deflate at 0x8822b3:
+  Decompressed size: 24 bytes
+  File type: unknown
+  First 32 bytes: 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34 34
+
+
+=== SUMMARY ===
+Total zlib signatures checked: 456
+Successful raw deflate decompressions: 10
+Validations performed: 10
