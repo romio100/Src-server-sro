@@ -46,6 +46,7 @@ add_library(isro_server_core
     src/server/service_base.cpp
     src/gateway/gateway_server.cpp
     src/agent/agent_server.cpp
+    src/agent/session_store2.cpp
     src/download/download_manager.cpp
     src/game/game_server.cpp
 )
@@ -57,3 +58,5 @@ target_link_libraries(isro_server PRIVATE isro_server_core)
 
 enable_testing()
 add_subdirectory(tests)
+add_executable(isro_client_loader tools/client_loader/main.cpp)
+target_compile_features(isro_client_loader PRIVATE cxx_std_17)
