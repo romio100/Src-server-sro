@@ -1,0 +1,9 @@
+# Silkroad Server Configuration
+# WARNING: Port values are hypothesis-marked from legacy codebase
+# and must be verified against actual client behavior.
+
+gateway_port: 15779
+agent_port: 15780
+download_port: 15781
+game_port: 15782
+agent_host: 127.0.0.1
