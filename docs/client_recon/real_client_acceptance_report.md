@@ -19,8 +19,14 @@ Server log:
 - Patch: REQUEST RECEIVED (0x6100); server responded with seeds + 0xA100.
 - Server list / Login / Agent / Character stages: NOT REACHED in this run.
 
+## Additional attempt (2026-11-05)
+- Elevated launcher was started.
+- Server received the same Patch request and responded.
+- UI automation attempted to activate the "Start"/main button; no new packets were observed.
+- The launcher exited or remained idle without requesting server list.
+
 ## Limitation
-The original client is GUI-driven and requires manual interaction (server selection/login) that cannot be automated in this headless environment. No further opcodes were received after patch without user input.
+The original client is GUI-driven and requires manual interaction (server selection/login) that cannot be automated reliably in this headless environment. No further opcodes were received after patch without user input.
 
 ## Conclusion
 Gateway real-client test reached the Patch stage with a stable connection. Full end-to-end validation requires manual GUI interaction; not claimed complete.
