@@ -34,3 +34,18 @@ The original launcher is unusable in this environment because it crashes before 
 
 ## Conclusion
 No Login, Agent, Character, or World Entry work should proceed. Gateway real-client acceptance remains blocked on establishing a usable original-client startup path.
+## Missing launcher resources
+No local backup or alternate installation containing the `Launcher` directory was found.
+Expected resource path referenced by the launcher includes:
+- `Launcher\Launcher\scroll_back_03.dat`
+- Additional launcher data files referenced by the FileManager initialization code.
+
+## Source status
+- Official/trustworthy source for the matching Build 692 launcher installation: not identified in the current environment.
+- No untrusted downloads were performed.
+- The current client directory remains untouched.
+
+## Separation of status
+- Completed analysis: launcher crash root cause, Gateway protocol implementation, AgentServer baseline, session/character persistence, movement baseline.
+- Implemented code: GatewayServer, AgentServer, SessionStore, loader, security, tests.
+- Verified with original client: NOT VERIFIED beyond launcher/Gateway packet receipt; launcher cannot initialize due to missing resources.
