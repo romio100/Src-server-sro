@@ -35,6 +35,7 @@ bool Session::has_packet(isro::protocol::Packet& out, std::string& error) {
 }
 
 bool Session::send_packet(const isro::protocol::Packet& p, std::string& error) {
+    isro::common::log(isro::common::LogLevel::Debug, "TX opcode=" + std::to_string(p.opcode) + " len=" + std::to_string(p.payload.size()));
     security_.send(p);
     flush_outgoing();
     return true;
