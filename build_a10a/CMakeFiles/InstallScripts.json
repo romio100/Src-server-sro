@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/clientjoymax/Silkroad/_server_reconstruction_v2/build_a10a/cmake_install.cmake",
+		"E:/clientjoymax/Silkroad/_server_reconstruction_v2/build_a10a/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

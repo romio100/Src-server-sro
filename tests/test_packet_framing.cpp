@@ -1,3 +1,6 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 // Test: Packet framing (try_extract_frame)
 // Tests framing logic: u16 payload_length | u16 opcode | payload bytes
 #include "protocol/packet.hpp"

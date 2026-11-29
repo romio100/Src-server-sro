@@ -1,0 +1,10 @@
+^E:\CLIENTJOYMAX\_SERVER_RECONSTRUCTION_V2\BUILD_CLEAN_20261112\CMAKEFILES\0CC7C9C06259240E2D8E0C0967E11326\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/clientjoymax/_server_reconstruction_v2 -BE:/clientjoymax/_server_reconstruction_v2/build_clean_20261112 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/clientjoymax/_server_reconstruction_v2/build_clean_20261112/isro_server_reconstruction_v2.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

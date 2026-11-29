@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="E:\clientjoymax\Silkroad\_server_reconstruction_v2\src\protocol\packet.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\clientjoymax\Silkroad\_server_reconstruction_v2\src\protocol\massive_message.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\clientjoymax\Silkroad\_server_reconstruction_v2\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4E53E6D7-F909-3CE8-9735-B7580ED924E1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

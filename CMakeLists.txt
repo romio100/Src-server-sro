@@ -14,7 +14,14 @@ add_library(isro_common
     src/common/logger.cpp
     src/common/config.cpp
     src/common/blowfish.cpp
+    src/common/md5.cpp
 )
+
+add_library(isro_db
+    src/db/sqlserver.cpp
+)
+target_link_libraries(isro_db PUBLIC isro_common odbc32)
+target_include_directories(isro_db PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 add_library(isro_character
     src/character/character_list.cpp
@@ -25,6 +32,7 @@ target_include_directories(isro_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 add_library(isro_protocol
     src/protocol/packet.cpp
+    src/protocol/massive_message.cpp
 )
 target_link_libraries(isro_protocol PUBLIC isro_common)
 target_include_directories(isro_protocol PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
@@ -44,13 +52,16 @@ target_include_directories(isro_network PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 add_library(isro_server_core
     src/server/service_base.cpp
+    src/gateway/gateway_protocol.cpp
     src/gateway/gateway_server.cpp
     src/agent/agent_server.cpp
+    src/agent/agent_protocol.cpp
     src/agent/session_store2.cpp
+    src/db/log_store.cpp
     src/download/download_manager.cpp
     src/game/game_server.cpp
 )
-target_link_libraries(isro_server_core PUBLIC isro_network)
+target_link_libraries(isro_server_core PUBLIC isro_network isro_db)
 target_include_directories(isro_server_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 add_executable(isro_server src/main.cpp)

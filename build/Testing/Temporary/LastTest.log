@@ -1,0 +1,187 @@
+Start testing: Nov 09 01:12 Egypt Standard Time
+----------------------------------------------------------
+1/8 Testing: test_packet_framing
+1/8 Test: test_packet_framing
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_packet_framing.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_packet_framing" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: Buffer too small (<4 bytes) returns false
+PASS: Valid frame with empty payload parsed correctly
+PASS: Valid frame with non-empty payload parsed correctly
+PASS: Extra data after frame preserved in buffer
+PASS: Partial frame leaves buffer unchanged
+All packet framing tests PASSED
+<end of output>
+Test time =   0.35 sec
+----------------------------------------------------------
+Test Passed.
+"test_packet_framing" end time: Nov 09 01:12 Egypt Standard Time
+"test_packet_framing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: test_packet_serialization
+2/8 Test: test_packet_serialization
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_packet_serialization.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_packet_serialization" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: Serialize empty payload with opcode 0x0001
+PASS: Serialize payload with data and opcode 0xABCD
+PASS: Serialize then deserialize round-trip preserves data
+PASS: Deserialize empty payload with opcode 0xFFFF
+PASS: Deserialize too short buffer returns error
+PASS: Deserialize length mismatch returns error
+All packet serialization tests PASSED
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"test_packet_serialization" end time: Nov 09 01:12 Egypt Standard Time
+"test_packet_serialization" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: test_massive_message
+3/8 Test: test_massive_message
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_massive_message.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_massive_message" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: known 0xA100 massive sequence and wire bytes
+PASS: multiple continuation fragments
+PASS: empty, wrong id, wrong mode, and chunk-size rejection
+PASS: chunk and fragment-count boundaries
+PASS: sequence validation accepts good and rejects malformed
+PASS: standalone packet serialization unchanged
+PASS: gateway 0xA100 builder emits only 0x600D envelopes
+PASS: 0xA104 launcher news ack uses 0x600D with unchanged payload
+All massive-message tests passed
+<end of output>
+Test time =   0.79 sec
+----------------------------------------------------------
+Test Passed.
+"test_massive_message" end time: Nov 09 01:12 Egypt Standard Time
+"test_massive_message" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: test_session_store
+4/8 Test: test_session_store
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_session_store.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_session_store" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: VerifyAccount accepts build692test (jid 6)
+PASS: VerifyAccount rejects unknown account
+PASS: GetShard returns 323/Palmyra/1000
+PASS: CreateSession returned SQL session id 14
+PASS: ValidateSession returned active session (0 characters)
+PASS: SelectCharacter rejects foreign character (code 2)
+PASS: CloseSession closed the session and validation now fails
+PASS: unknown session id rejected
+All SQL Server session store tests PASSED
+<end of output>
+Test time =   3.52 sec
+----------------------------------------------------------
+Test Passed.
+"test_session_store" end time: Nov 09 01:12 Egypt Standard Time
+"test_session_store" time elapsed: 00:00:03
+----------------------------------------------------------
+
+5/8 Testing: test_log_store
+5/8 Test: test_log_store
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_log_store.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_log_store" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: WriteLoginAudit persisted a row
+PASS: WriteProtocolEvent forced payload_prefix NULL for 0x6102
+PASS: empty payload prefix binds as NULL
+PASS: WriteError persisted a row
+PASS: WriteOperation persisted a row
+PASS: writes after shutdown are non-fatal no-ops
+All SRO_SHARED_LOG tests PASSED
+<end of output>
+Test time =   3.36 sec
+----------------------------------------------------------
+Test Passed.
+"test_log_store" end time: Nov 09 01:12 Egypt Standard Time
+"test_log_store" time elapsed: 00:00:03
+----------------------------------------------------------
+
+6/8 Testing: test_gateway_packets
+6/8 Test: test_gateway_packets
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_gateway_packets.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_gateway_packets" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: 0x2001 identity bytes
+PASS: 0xA101 server-list bytes
+PASS: login response opcodes are 0xA102 for 0x6102, 0xA10A for 0x610A
+PASS: identical login payload for 0xA102 and 0xA10A success/failure
+PASS: 0x6102 login parser valid payload
+PASS: 0x6102 login parser rejects invalid payloads
+PASS: 0x6102 and 0x610A dispatch as login, other opcodes do not
+PASS: captured Build 692 payload layout with trailing 0x01
+PASS: legacy 0x6102 payload without trailing flag parses
+PASS: 0x6102/0x610A RX log redacts credentials, other opcodes keep hexdump
+PASS: valid 0x610A login authenticates and creates one session
+PASS: invalid credentials rejected with no session creation
+PASS: malformed login makes no auth or session calls
+PASS: 0x6102 and 0x610A share identical handling, one session each
+All gateway packet tests PASSED
+<end of output>
+Test time =   5.22 sec
+----------------------------------------------------------
+Test Passed.
+"test_gateway_packets" end time: Nov 09 01:12 Egypt Standard Time
+"test_gateway_packets" time elapsed: 00:00:05
+----------------------------------------------------------
+
+7/8 Testing: test_md5
+7/8 Test: test_md5
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_md5.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_md5" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+All MD5 tests PASSED
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"test_md5" end time: Nov 09 01:12 Egypt Standard Time
+"test_md5" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: test_agent_packets
+8/8 Test: test_agent_packets
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_agent_packets.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_agent_packets" start time: Nov 09 01:12 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: 0xA103 success bytes
+PASS: 0xA103 failure bytes
+PASS: 0x6103 connect info
+PASS: 0x6103 truncation rejected
+PASS: 0x7007 sub-types
+PASS: 0xB007 character list bytes (53)
+PASS: 0xB001 select result bytes
+PASS: 0x7001 select request
+PASS: 0x7021 movement forms
+ALL AGENT PROTOCOL TESTS PASSED
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"test_agent_packets" end time: Nov 09 01:13 Egypt Standard Time
+"test_agent_packets" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 09 01:13 Egypt Standard Time

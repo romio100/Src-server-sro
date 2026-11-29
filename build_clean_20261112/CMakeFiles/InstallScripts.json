@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/clientjoymax/_server_reconstruction_v2/build_clean_20261112/cmake_install.cmake",
+		"E:/clientjoymax/_server_reconstruction_v2/build_clean_20261112/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

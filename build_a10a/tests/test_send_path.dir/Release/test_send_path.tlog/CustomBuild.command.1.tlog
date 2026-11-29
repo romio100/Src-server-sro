@@ -1,0 +1,10 @@
+^E:\CLIENTJOYMAX\SILKROAD\_SERVER_RECONSTRUCTION_V2\TESTS\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/clientjoymax/Silkroad/_server_reconstruction_v2 -BE:/clientjoymax/Silkroad/_server_reconstruction_v2/build_a10a --check-stamp-file E:/clientjoymax/Silkroad/_server_reconstruction_v2/build_a10a/tests/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

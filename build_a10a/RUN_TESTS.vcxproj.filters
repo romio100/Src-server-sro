@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\clientjoymax\Silkroad\_server_reconstruction_v2\build_a10a\CMakeFiles\42d5921fe172d40d698e581d7ca7501b\RUN_TESTS_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{4F4B2E74-B169-3595-94D2-C54F6233E3E2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

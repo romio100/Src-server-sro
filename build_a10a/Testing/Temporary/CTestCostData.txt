@@ -1,0 +1,10 @@
+test_packet_framing 3 0.0515761
+test_packet_serialization 3 0.0349406
+test_massive_message 3 0.0825033
+test_session_store 3 0.977663
+test_log_store 3 0.64547
+test_gateway_packets 3 0.122493
+test_send_path 2 0.0907574
+test_md5 3 0.0482759
+test_agent_packets 3 0.597662
+---

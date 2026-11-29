@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c5f219bc-7b07-3a62-bef0-44651e2fbfff" DefaultStartup="true">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_character.vcxproj"/>
+		<BuildDependency Project="isro_client_loader.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_db.vcxproj"/>
+		<BuildDependency Project="isro_network.vcxproj"/>
+		<BuildDependency Project="isro_protocol.vcxproj"/>
+		<BuildDependency Project="isro_security.vcxproj"/>
+		<BuildDependency Project="isro_server.vcxproj"/>
+		<BuildDependency Project="isro_server_core.vcxproj"/>
+		<BuildDependency Project="tests/test_agent_packets.vcxproj"/>
+		<BuildDependency Project="tests/test_gateway_packets.vcxproj"/>
+		<BuildDependency Project="tests/test_log_store.vcxproj"/>
+		<BuildDependency Project="tests/test_massive_message.vcxproj"/>
+		<BuildDependency Project="tests/test_md5.vcxproj"/>
+		<BuildDependency Project="tests/test_packet_framing.vcxproj"/>
+		<BuildDependency Project="tests/test_packet_serialization.vcxproj"/>
+		<BuildDependency Project="tests/test_send_path.vcxproj"/>
+		<BuildDependency Project="tests/test_session_store.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="RUN_TESTS.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a233b748-59be-3a92-b9bb-8b01a4e0051a">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="79277a34-05a3-39b4-bdbb-3ccfa1495aea"/>
+	<Project Path="isro_character.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="abd04da9-ea9a-367e-a495-7ea266844743">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="isro_client_loader.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="98cb26e1-9b9e-3c9c-b81c-2407c227955b">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="isro_common.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a39f5998-e654-313f-a717-f888caf9aeda">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="isro_db.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="608ab288-2e7b-3c0b-8072-e994022d9f79">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="isro_network.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="92345fbd-78d8-39ef-ac7d-b6fa65afc522">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_protocol.vcxproj"/>
+		<BuildDependency Project="isro_security.vcxproj"/>
+	</Project>
+	<Project Path="isro_protocol.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b16b6cdd-b404-3f65-8073-30c5342dd69a">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="isro_security.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1940123e-0aff-3d44-82e8-524905bb8392">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_protocol.vcxproj"/>
+	</Project>
+	<Project Path="isro_server.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="434ede88-3f1b-3ba7-852e-545bb7f57add">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_db.vcxproj"/>
+		<BuildDependency Project="isro_network.vcxproj"/>
+		<BuildDependency Project="isro_protocol.vcxproj"/>
+		<BuildDependency Project="isro_security.vcxproj"/>
+		<BuildDependency Project="isro_server_core.vcxproj"/>
+	</Project>
+	<Project Path="isro_server_core.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="46b4c337-5bc2-3a49-b25a-a56c79b1d0e6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_db.vcxproj"/>
+		<BuildDependency Project="isro_network.vcxproj"/>
+		<BuildDependency Project="isro_protocol.vcxproj"/>
+		<BuildDependency Project="isro_security.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_agent_packets.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="918a0689-870f-34b1-aaba-e1f7f5cb581f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_gateway_packets.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="bd94ca5a-e03b-3884-ac4f-c03ae06c9415">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_log_store.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1820603a-afd6-3c2e-a301-ae74a5f2e2f6">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_db.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_massive_message.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d4dc0837-e6dc-3a41-9a21-f306e94e25b0">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_md5.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="aa48e7a3-0ef4-3a87-8777-3bd425da0d40">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_packet_framing.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="58ebb6c8-efb2-30c3-bc94-59e20b0c3dcd">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_packet_serialization.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="394803d8-deaa-32af-ac21-fee1041e85ec">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_send_path.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="58deea7e-9e27-3ec7-9544-f6858c6eb25d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="tests/test_session_store.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2d9430d6-d418-3c21-9afe-85ae2411fa23">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<BuildDependency Project="isro_common.vcxproj"/>
+		<BuildDependency Project="isro_db.vcxproj"/>
+	</Project>
+</Solution>

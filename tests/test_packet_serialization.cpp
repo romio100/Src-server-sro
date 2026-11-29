@@ -1,3 +1,6 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 // Test: Packet serialization (serialize / deserialize)
 // Tests the wire format: u16 payload_length | u16 opcode | payload bytes
 #include "protocol/packet.hpp"

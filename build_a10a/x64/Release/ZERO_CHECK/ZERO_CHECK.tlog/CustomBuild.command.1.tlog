@@ -1,0 +1,10 @@
+^E:\CLIENTJOYMAX\SILKROAD\_SERVER_RECONSTRUCTION_V2\BUILD_A10A\CMAKEFILES\42D5921FE172D40D698E581D7CA7501B\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/clientjoymax/Silkroad/_server_reconstruction_v2 -BE:/clientjoymax/Silkroad/_server_reconstruction_v2/build_a10a --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/clientjoymax/Silkroad/_server_reconstruction_v2/build_a10a/isro_server_reconstruction_v2.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

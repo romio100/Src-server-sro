@@ -27,6 +27,21 @@ bool load_server_config(const std::string& path, ServerConfig& config, std::stri
         else if (key == "download_port") config.download_port = static_cast<u16>(std::stoi(value));
         else if (key == "game_port") config.game_port = static_cast<u16>(std::stoi(value));
         else if (key == "agent_host") config.agent_host = value;
+        else if (key == "gateway_session_flag") {
+            int flag = std::stoi(value);
+            if (flag >= 0 && flag <= 255) config.gateway_session_flag = static_cast<u8>(flag);
+        }
+        else if (key == "gateway_session_notice") config.gateway_session_notice = value;
+        else if (key == "sql_server") config.sql_server = value;
+        else if (key == "sql_driver") config.sql_driver = value;
+        else if (key == "sql_account_db") config.sql_account_db = value;
+        else if (key == "sql_shared_db") config.sql_shared_db = value;
+        else if (key == "sql_log_db") config.sql_log_db = value;
+        else if (key == "sql_trusted") {
+            config.sql_trusted = (value == "1" || value == "true" || value == "yes");
+        }
+        else if (key == "sql_user") config.sql_user = value;
+        else if (key == "sql_password") config.sql_password = value;
     }
     return true;
 }

@@ -54,7 +54,14 @@ void ServiceBase::run_loop() {
             while (sess->has_packet(p, fe)) {
                 on_packet(*sess, p);
             }
-            sess->flush_outgoing();
+            std::string se;
+            if (!sess->flush_outgoing(se)) {
+                isro::common::log(isro::common::LogLevel::Warn,
+                                  name_ + ": send error: " + se);
+                sess->close();
+                it = sessions_.erase(it);
+                continue;
+            }
             ++it;
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(10));

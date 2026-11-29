@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\x64\Release\ZERO_CHECK</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\Release\isro_client_loader.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\Release\isro_server.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_agent_packets.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_gateway_packets.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_log_store.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_massive_message.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_md5.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_packet_framing.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_packet_serialization.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_send_path.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\tests\Release\test_session_store.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>E:\clientjoymax\_server_reconstruction_v2\build_clean_20261112\x64\Release\ALL_BUILD</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

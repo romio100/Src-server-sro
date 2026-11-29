@@ -1,0 +1,2 @@
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+cmake -S "E:\clientjoymax\Silkroad\_server_reconstruction_v2" -B "E:\clientjoymax\Silkroad\_server_reconstruction_v2\build" -A x64

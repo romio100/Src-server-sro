@@ -1,9 +1,12 @@
 #include "gateway/gateway_server.hpp"
+#include "gateway/gateway_protocol.hpp"
+#include "agent/session_store2.hpp"
+#include "db/log_store.hpp"
 #include "network/session.hpp"
 #include "protocol/packet.hpp"
+#include "protocol/massive_message.hpp"
 #include "common/types.hpp"
 
-#include <cstring>
 #include <cstdio>
 #include <string>
 
@@ -32,34 +35,114 @@ static std::string read_ascii(const std::vector<u8>& p, std::size_t& off) {
     }
     return s;
 }
-static void write_u8(Packet& p, u8 v) { p.payload.push_back(v); }
-static void write_u16(Packet& p, u16 v) { p.payload.push_back((u8)(v & 0xFF)); p.payload.push_back((u8)((v>>8)&0xFF)); }
-static void write_u32(Packet& p, u32 v) { for (int i=0;i<4;i++) p.payload.push_back((u8)((v>>(8*i))&0xFF)); }
-static void write_ascii(Packet& p, const std::string& s) {
-    write_u16(p, (u16)s.size());
-    for (char c : s) p.payload.push_back((u8)c);
+static std::string opcode_hex(u16 opcode) {
+    char buf[8];
+    std::snprintf(buf, sizeof(buf), "0x%04X", opcode);
+    return buf;
 }
 
-GatewayServer::GatewayServer(isro::common::u16 port, std::string agent_host, isro::common::u16 agent_port)
-    : ServiceBase("GatewayServer", port), agent_host_(std::move(agent_host)), agent_port_(agent_port) {}
-
-static std::string hexdump(const std::vector<u8>& data) {
-    std::string out;
-    for (u8 b : data) {
-        char buf[4];
-        std::snprintf(buf, sizeof(buf), "%02x", b);
-        out += buf;
+static void send_login_response(Session& session, const Packet& response) {
+    std::string err;
+    if (!session.send_packet(response, err)) {
+        isro::common::log(isro::common::LogLevel::Warn,
+                          "Gateway: response " + opcode_hex(response.opcode) +
+                              " was not fully sent: " + err);
+        LogStore::error("WARN", "gateway",
+                        "response " + opcode_hex(response.opcode) + " send failed", err);
     }
-    return out;
 }
+
+GatewayServer::GatewayServer(isro::common::u16 port, std::string agent_host,
+                             isro::common::u16 agent_port, isro::common::u8 session_flag,
+                             std::string session_notice)
+    : ServiceBase("GatewayServer", port),
+      agent_host_(std::move(agent_host)),
+      agent_port_(agent_port),
+      session_flag_(session_flag),
+      session_notice_(std::move(session_notice)) {}
 
 void GatewayServer::on_packet(Session& session, const Packet& packet) {
     std::string err;
-    if (packet.opcode == 0x6102) {
-        isro::common::log(isro::common::LogLevel::Info, "Gateway RX opcode=0x6102 (Login) credentials redacted");
-    } else {
-        isro::common::log(isro::common::LogLevel::Debug, "Gateway RX opcode=" + std::to_string(packet.opcode) + " len=" + std::to_string(packet.payload.size()) + " payload=" + hexdump(packet.payload));
+    isro::common::log(is_login_opcode(packet.opcode) ? isro::common::LogLevel::Info
+                                                     : isro::common::LogLevel::Debug,
+                      format_gateway_rx_log(packet.opcode, packet.payload));
+
+    if (is_login_opcode(packet.opcode)) {
+        LoginServices services;
+        services.authenticate = [](const std::string& user, const std::string& password,
+                                   AccountInfo& account, std::string& error) {
+            return SessionStore::authenticate(user, password, account, error);
+        };
+        services.create_session = [](int account_id, const std::string& username,
+                                     const std::string& remote_ip, int& session_id,
+                                     std::string& error) {
+            return SessionStore::create_session(account_id, username, remote_ip, session_id, error);
+        };
+
+        const std::string remote_ip = session.peer_ip();
+        LoginOutcome outcome = process_login(packet.opcode, packet.payload, remote_ip, services);
+        if (outcome.status != LoginStatus::Malformed) {
+            LogStore::protocol_event("RX", "gateway", packet.opcode, (int)packet.payload.size(),
+                                     {}, 0, 0, "login request");
+        }
+        switch (outcome.status) {
+            case LoginStatus::Malformed: {
+                isro::common::log(isro::common::LogLevel::Warn,
+                                  "Gateway Login: malformed " + opcode_hex(packet.opcode) + ": " +
+                                      outcome.error);
+                LogStore::error("WARN", "gateway", "malformed " + opcode_hex(packet.opcode),
+                                outcome.error);
+                send_login_response(session,
+                                    build_login_failure(login_response_opcode(packet.opcode),
+                                                        kGatewayFailureCodeGeneric));
+                session.close();
+                return;
+            }
+            case LoginStatus::AuthFailed: {
+                isro::common::log(isro::common::LogLevel::Warn,
+                                  "Gateway Login rejected user=" + outcome.request.user_id + ": " +
+                                      outcome.error);
+                LogStore::login("LOGIN_FAILURE", outcome.request.user_id, 0, 0, remote_ip,
+                                outcome.error_code, outcome.error);
+                send_login_response(session,
+                                    build_login_failure(login_response_opcode(packet.opcode),
+                                                        kGatewayFailureCodeGeneric));
+                session.close();
+                return;
+            }
+            case LoginStatus::SessionFailed: {
+                isro::common::log(isro::common::LogLevel::Error,
+                                  "Gateway Login failed to persist session for user=" +
+                                      outcome.request.user_id + ": " + outcome.error);
+                LogStore::login("LOGIN_FAILURE", outcome.request.user_id, outcome.account.jid, 0,
+                                remote_ip, outcome.error_code,
+                                "session persistence failed: " + outcome.error);
+                send_login_response(session,
+                                    build_login_failure(login_response_opcode(packet.opcode),
+                                                        kGatewayFailureCodeGeneric));
+                session.close();
+                return;
+            }
+            case LoginStatus::Accepted: {
+                isro::common::log(isro::common::LogLevel::Info,
+                                  "Gateway Login accepted user=" + outcome.request.user_id +
+                                      " jid=" + std::to_string(outcome.account.jid) +
+                                      " session=" + std::to_string(outcome.session_id) +
+                                      " flag=" + std::to_string((int)session_flag_));
+                LogStore::login("LOGIN_SUCCESS", outcome.account.username, outcome.account.jid,
+                                outcome.session_id, remote_ip, 0,
+                                "shard " + std::to_string(outcome.request.shard));
+                send_login_response(
+                    session, build_login_success(login_response_opcode(packet.opcode),
+                                                 outcome.session_id, agent_host_, agent_port_,
+                                                 session_flag_, session_notice_));
+                session.close(); // the client reconnects to the Agent endpoint
+                return;
+            }
+        }
+        return;
     }
+
     switch (packet.opcode) {
         case 0x9000: // handshake accept
             return;
@@ -67,14 +150,18 @@ void GatewayServer::on_packet(Session& session, const Packet& packet) {
             std::size_t off = 0;
             std::string name = read_ascii(packet.payload, off);
             if (name == "SR_Client") {
-                Packet resp(0x2001);
-                write_ascii(resp, "GatewayServer");
-                write_u8(resp, 0);
+                Packet resp = build_identity_response();
                 session.send_packet(resp, err);
             }
             return;
         }
-        case 0x2002: // ping
+        case 0x2002:
+            // CClientProcess::OnCLIENTNETMSG_TIMER sends an empty 0x2002 every
+            // 5000 ms (ClientProcess.cpp, function at RVA 0x00583100). The
+            // client has no 0x2002 receive handler in the Gateway dispatch, so
+            // the keepalive is consumed without a reply.
+            isro::common::log(isro::common::LogLevel::Trace,
+                              "Gateway 0x2002 keepalive received (no response by protocol evidence)");
             return;
         case 0x6100: { // patch
             std::size_t off = 0;
@@ -93,54 +180,65 @@ void GatewayServer::on_packet(Session& session, const Packet& packet) {
             seed2.payload.assign(s2, s2+sizeof(s2));
             session.send_packet(seed2, err);
 
-            Packet resp(0xA100);
-            write_u8(resp, 1); // no patches
+            // The Build 692 client routes 0xA100 only through the 0x600D gather
+            // channel; a standalone 0xA100 CMsg reaches the handler with a null
+            // CMassiveMsg and faults at 0x40F682.
+            std::vector<Packet> ack;
+            std::string ack_err;
+            if (!isro::protocol::build_client_module_ack(ack, ack_err)) {
+                isro::common::log(isro::common::LogLevel::Error,
+                                  "Gateway: failed to build 0xA100 massive ack: " + ack_err);
+                return;
+            }
+            for (const auto& fragment : ack) {
+                session.send_packet(fragment, err);
+            }
+            return;
+        }
+        case 0x6101: {
+            // CClientNet::RetrieveContentServerList (RVA 0x00571070) sends an
+            // empty 0x6101. The reply is the captured 0xA101 payload; shard
+            // fields come from SRO_SHARED.dbo.Shard through dbo.GetShard (323).
+            ShardInfo shard;
+            std::string shard_err;
+            if (!SessionStore::load_shard(323, shard, shard_err)) {
+                isro::common::log(isro::common::LogLevel::Warn,
+                                  "Gateway: shard lookup failed (" + shard_err +
+                                  "); using captured shard 323/Palmyra values");
+                LogStore::error("WARN", "gateway", "shard lookup failed", shard_err);
+                shard.id = 323;
+                shard.name = "Palmyra";
+                shard.max_user = 1000;
+            }
+            Packet resp = build_server_list_response(shard);
             session.send_packet(resp, err);
             return;
         }
-        case 0x6101: { // server list
-            Packet resp(0xA101);
-            write_u8(resp, 1);
-            write_u8(resp, 0x15);
-            write_ascii(resp, "SRO_Global_TestBed");
-            write_u8(resp, 0);
-            // one shard
-            write_u8(resp, 1);
-            write_u16(resp, 323);
-            write_ascii(resp, "Palmyra");
-            write_u16(resp, 0);
-            write_u16(resp, 1000);
-            write_u8(resp, 1);
-            write_u8(resp, 0);
-            session.send_packet(resp, err);
-            return;
-        }
-        case 0x6102: { // login
-            std::size_t off = 0;
-            u8 locale = read_u8(packet.payload, off);
-            std::string id = read_ascii(packet.payload, off);
-            std::string pw = read_ascii(packet.payload, off);
-            u16 server = read_u16(packet.payload, off);
-            isro::common::log(isro::common::LogLevel::Info, "Gateway Login attempt user=" + id + " locale=" + std::to_string(locale) + " shard=" + std::to_string(server));
-
-            Packet resp(0xA102);
-            // success type 1
-            write_u8(resp, 1);
-            write_u32(resp, 1); // session id (as i32? reference WriteInt32)
-            // Actually reference: resp.WriteInt32(session_id). We'll write i32.
-            // fix: overwrite last 4 bytes? We wrote u32, okay.
-            write_ascii(resp, agent_host_);
-            write_u16(resp, agent_port_);
-            session.send_packet(resp, err);
-            session.close(); // reference disconnects after login
-            return;
-        }
+        // 0x6102 and 0x610A are handled by the shared login flow above.
         case 0x6104: { // launcher
-            Packet resp(0xA104);
-            write_u8(resp, 0); // news count
-            session.send_packet(resp, err);
+            // 0xA104 is a massive-only handler in the Build 692 client; the
+            // standalone payload caused a null CMassiveMsg fault at 0x40F682.
+            // The payload itself is unchanged: one zero "news count" byte.
+            std::vector<Packet> news;
+            std::string news_err;
+            if (!isro::protocol::build_launcher_news_ack(news, news_err)) {
+                isro::common::log(isro::common::LogLevel::Error,
+                                  "Gateway: failed to build 0xA104 massive news ack: " + news_err);
+                return;
+            }
+            for (const auto& fragment : news) {
+                session.send_packet(fragment, err);
+            }
             return;
         }
+        case 0x6107:
+            // CClientNet::RetrieveContentTcpPingServerList (RVA 0x00571270)
+            // sends an empty 0x6107. No client-side receive path for its reply
+            // has been established yet, so nothing is sent.
+            isro::common::log(isro::common::LogLevel::Warn,
+                              "Gateway: 0x6107 content TCP ping server list request received; "
+                              "response structure not established, no reply sent");
+            return;
         default:
             isro::common::log(isro::common::LogLevel::Warn, "Gateway: unhandled opcode=" + std::to_string(packet.opcode));
             return;

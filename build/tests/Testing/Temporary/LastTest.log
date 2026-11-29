@@ -1,0 +1,129 @@
+Start testing: Nov 07 23:25 Egypt Standard Time
+----------------------------------------------------------
+1/6 Testing: test_packet_framing
+1/6 Test: test_packet_framing
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_packet_framing.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_packet_framing" start time: Nov 07 23:25 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: Buffer too small (<4 bytes) returns false
+PASS: Valid frame with empty payload parsed correctly
+PASS: Valid frame with non-empty payload parsed correctly
+PASS: Extra data after frame preserved in buffer
+PASS: Partial frame leaves buffer unchanged
+All packet framing tests PASSED
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_packet_framing" end time: Nov 07 23:25 Egypt Standard Time
+"test_packet_framing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: test_packet_serialization
+2/6 Test: test_packet_serialization
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_packet_serialization.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_packet_serialization" start time: Nov 07 23:25 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: Serialize empty payload with opcode 0x0001
+PASS: Serialize payload with data and opcode 0xABCD
+PASS: Serialize then deserialize round-trip preserves data
+PASS: Deserialize empty payload with opcode 0xFFFF
+PASS: Deserialize too short buffer returns error
+PASS: Deserialize length mismatch returns error
+All packet serialization tests PASSED
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_packet_serialization" end time: Nov 07 23:25 Egypt Standard Time
+"test_packet_serialization" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: test_massive_message
+3/6 Test: test_massive_message
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_massive_message.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_massive_message" start time: Nov 07 23:25 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: known 0xA100 massive sequence and wire bytes
+PASS: multiple continuation fragments
+PASS: empty, wrong id, wrong mode, and chunk-size rejection
+PASS: chunk and fragment-count boundaries
+PASS: sequence validation accepts good and rejects malformed
+PASS: standalone packet serialization unchanged
+PASS: gateway 0xA100 builder emits only 0x600D envelopes
+PASS: 0xA104 launcher news ack uses 0x600D with unchanged payload
+All massive-message tests passed
+<end of output>
+Test time =   5.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_massive_message" end time: Nov 07 23:25 Egypt Standard Time
+"test_massive_message" time elapsed: 00:00:05
+----------------------------------------------------------
+
+4/6 Testing: test_session_store
+4/6 Test: test_session_store
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_session_store.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_session_store" start time: Nov 07 23:25 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: _CertifyTB_User rejects unknown account
+PASS: session validated from SQL Server
+PASS: character persisted in SQL Server
+PASS: character update persisted
+PASS: unknown session rejected
+All SQL Server session store tests PASSED
+<end of output>
+Test time =   0.57 sec
+----------------------------------------------------------
+Test Passed.
+"test_session_store" end time: Nov 07 23:25 Egypt Standard Time
+"test_session_store" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: test_gateway_packets
+5/6 Test: test_gateway_packets
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_gateway_packets.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_gateway_packets" start time: Nov 07 23:25 Egypt Standard Time
+Output:
+----------------------------------------------------------
+PASS: 0x2001 identity bytes
+PASS: 0xA101 server-list bytes
+PASS: 0xA102 login success bytes
+PASS: 0xA102 login failure bytes
+PASS: 0x6102 login parser valid payload
+PASS: 0x6102 login parser rejects invalid payloads
+All gateway packet tests PASSED
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_gateway_packets" end time: Nov 07 23:25 Egypt Standard Time
+"test_gateway_packets" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: test_md5
+6/6 Test: test_md5
+Command: "E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests/Release/test_md5.exe"
+Directory: E:/clientjoymax/Silkroad/_server_reconstruction_v2/build/tests
+"test_md5" start time: Nov 07 23:25 Egypt Standard Time
+Output:
+----------------------------------------------------------
+All MD5 tests PASSED
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_md5" end time: Nov 07 23:25 Egypt Standard Time
+"test_md5" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 07 23:25 Egypt Standard Time

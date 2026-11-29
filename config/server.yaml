@@ -7,3 +7,19 @@ agent_port: 15780
 download_port: 15781
 game_port: 15782
 agent_host: 127.0.0.1
+
+# A10A success payload trailing flag. The original always sends this byte and
+# sends gateway_session_notice only when the flag is 2. The original's live
+# value is not established (it comes from a certifier record outside this
+# project); 0 is the constructor-initialised value and is the default.
+gateway_session_flag: 0
+gateway_session_notice: 
+
+# Microsoft SQL Server (ODBC). Windows integrated authentication by default.
+# For SQL authentication set sql_trusted: 0 and provide sql_user/sql_password.
+sql_server: tcp:127.0.0.1,54827
+sql_driver: ODBC Driver 17 for SQL Server
+sql_account_db: SRO_ACCOUNT
+sql_shared_db: SRO_SHARED
+sql_log_db: SRO_SHARED_LOG
+sql_trusted: 1

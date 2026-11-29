@@ -1,0 +1,18 @@
+# Silkroad Server Configuration
+# WARNING: Port values are hypothesis-marked from legacy codebase
+# and must be verified against actual client behavior.
+
+gateway_port: 15779
+agent_port: 15780
+download_port: 15781
+game_port: 15782
+agent_host: 127.0.0.1
+
+# Microsoft SQL Server (ODBC). Windows integrated authentication by default.
+# For SQL authentication set sql_trusted: 0 and provide sql_user/sql_password.
+sql_server: tcp:127.0.0.1,54827
+sql_driver: ODBC Driver 17 for SQL Server
+sql_account_db: SILKROAD_R_ACCOUNT
+sql_certification_db: SILKROAD_CERTIFICATION
+sql_session_db: ISRO_RECONSTRUCTION
+sql_trusted: 1
